@@ -32,6 +32,7 @@ import retailPoolAccessories from './assets/retail-pool-accessories.webp';
 import retailFloatingHose from './assets/retail-floating-hose.png';
 import { ProjectShowcase } from './components/ProjectShowcase';
 import { featuredProjectSlugs, projects } from './data/projects';
+import { ProjectsPage } from './pages/ProjectsPage';
 
 const navItems = [
   { label: 'About', id: 'about' },
@@ -332,12 +333,13 @@ function Preloader({ isLeaving }) {
 }
 
 export default function App() {
+  const isProjectsPage = window.location.pathname.replace(/\/+$/, '') === '/projects';
   const featuredProjects = featuredProjectSlugs.map((slug) =>
     projects.find((project) => project.slug === slug),
   );
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('about');
-  const [showPreloader, setShowPreloader] = useState(true);
+  const [activeSection, setActiveSection] = useState(isProjectsPage ? 'projects' : 'about');
+  const [showPreloader, setShowPreloader] = useState(!isProjectsPage);
   const [preloaderLeaving, setPreloaderLeaving] = useState(false);
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [renderDeferredSections, setRenderDeferredSections] = useState(() => {
@@ -346,6 +348,10 @@ export default function App() {
   });
   const navToggleRef = useRef(null);
   const mobileNavPanelRef = useRef(null);
+  const getNavHref = (id) => {
+    if (id === 'projects') return '/projects';
+    return `${isProjectsPage ? '/' : ''}#${id}`;
+  };
 
   useEffect(() => {
     const sectionNavTargets = navSectionGroups.flatMap((group) =>
@@ -500,7 +506,7 @@ export default function App() {
       {showPreloader ? <Preloader isLeaving={preloaderLeaving} /> : null}
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
-        <a className="brand" href="#home" aria-label="Astral home">
+        <a className="brand" href={isProjectsPage ? '/' : '#home'} aria-label="Astral home">
           <BrandLockup compact />
         </a>
         <button
@@ -517,10 +523,10 @@ export default function App() {
         <nav aria-label="Primary navigation">
           {navItems.map((item) => (
             <a
-              className={activeSection === item.id ? 'active' : ''}
+              className={(isProjectsPage ? item.id === 'projects' : activeSection === item.id) ? 'active' : ''}
               key={item.id}
-              href={`#${item.id}`}
-              aria-current={activeSection === item.id ? 'page' : undefined}
+              href={getNavHref(item.id)}
+              aria-current={(isProjectsPage ? item.id === 'projects' : activeSection === item.id) ? 'page' : undefined}
               onClick={() => {
                 setActiveSection(item.id);
                 setIsNavOpen(false);
@@ -549,10 +555,10 @@ export default function App() {
         <nav aria-label="Mobile navigation">
           {navItems.map((item) => (
             <a
-              className={activeSection === item.id ? 'active' : ''}
+              className={(isProjectsPage ? item.id === 'projects' : activeSection === item.id) ? 'active' : ''}
               key={item.id}
-              href={`#${item.id}`}
-              aria-current={activeSection === item.id ? 'page' : undefined}
+              href={getNavHref(item.id)}
+              aria-current={(isProjectsPage ? item.id === 'projects' : activeSection === item.id) ? 'page' : undefined}
               tabIndex={isNavOpen ? 0 : -1}
               onClick={() => {
                 setActiveSection(item.id);
@@ -566,6 +572,9 @@ export default function App() {
         </nav>
       </aside>
 
+      {isProjectsPage ? (
+        <ProjectsPage projects={projects} />
+      ) : (
       <main id="main-content" tabIndex={-1}>
         <section id="home" className="hero">
           <LazyImage
@@ -892,6 +901,7 @@ export default function App() {
           </>
         ) : null}
       </main>
+      )}
     </>
   );
 }
