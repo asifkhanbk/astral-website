@@ -30,7 +30,8 @@ import retailSsLadder from './assets/retail-ss-ladder.png';
 import retailDosingSystem from './assets/retail-dosing-system.png';
 import retailPoolAccessories from './assets/retail-pool-accessories.webp';
 import retailFloatingHose from './assets/retail-floating-hose.png';
-import { projects } from './data/projects';
+import { ProjectShowcase } from './components/ProjectShowcase';
+import { featuredProjectSlugs, projects } from './data/projects';
 
 const navItems = [
   { label: 'About', id: 'about' },
@@ -331,6 +332,9 @@ function Preloader({ isLeaving }) {
 }
 
 export default function App() {
+  const featuredProjects = featuredProjectSlugs.map((slug) =>
+    projects.find((project) => project.slug === slug),
+  );
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
   const [showPreloader, setShowPreloader] = useState(true);
@@ -582,7 +586,7 @@ export default function App() {
               Swimming pool, water-feature, plumbing, HDPE, MEP, and maintenance solutions delivered across Kingdom of Bahrain.
             </p>
             <div className="hero-actions">
-              <a className="button primary" href="#projects" onClick={() => setRenderDeferredSections(true)}>
+              <a className="button primary" href="/projects">
                 View Projects <ArrowRight size={18} aria-hidden="true" focusable="false" />
               </a>
               <a className="button ghost" href="#contact" onClick={() => setRenderDeferredSections(true)}>
@@ -770,24 +774,7 @@ export default function App() {
               </div>
             </section>
 
-            <section id="projects" className="section projects">
-              <SectionHeading
-                eyebrow="Our Projects"
-                title="Completed pool, plumbing, and water-feature works."
-                text="A selection of completed pool, fountain, plumbing, and cooling works across residential, commercial, and public-facing projects."
-              />
-              <div className="project-grid">
-                {projects.map(({ name, type, image, alt }) => (
-                  <article className="project-card reveal" key={name}>
-                    <LazyImage src={image} alt={alt} loading="lazy" decoding="async" />
-                    <div>
-                      <p>{type}</p>
-                      <h3>{name}</h3>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
+            <ProjectShowcase projects={featuredProjects} intervalMs={5000} />
 
             <section id="clients" className="section clients">
               <SectionHeading
