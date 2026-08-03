@@ -33,15 +33,23 @@ The selected One & Only Resort source is the tighter pool-focused enhanced versi
 
 ## Projects Page
 
-Create a dedicated Projects page containing the complete set of 13 existing projects. The page uses a concise editorial header followed by a responsive visual gallery. Each entry displays only the available photograph, project name, and work type. Filters, individual case-study pages, and invented project details are out of scope.
+Create a dedicated Projects page containing the complete set of 13 existing projects. Each entry displays only the available photograph, project name, and work type. Filters, individual case-study pages, and invented project details are out of scope.
 
-Desktop uses a spacious image-led grid. Mobile uses a single-column feed. Project data remains centralized so locations, descriptions, additional photographs, and case-study routes can be added later without restructuring the page.
+The page opens with a full-bleed photographic hero using one enhanced featured-project image, restrained overlay copy, and a subtle entrance sequence. The next section presents One & Only Resort, Marassi Shore, and Seef Terrasse as large editorial features with alternating image and text alignment. These features use the same enhanced assets as the homepage showcase.
+
+The remaining ten projects appear in an asymmetric two-column gallery. Selected items span wider or taller areas to create rhythm without implying greater project importance. The gallery stays cardless: image crop, scale, whitespace, numbering, and typography provide the hierarchy. Scroll reveals and restrained image zooms match the homepage motion language.
+
+Mobile converts the hero, featured projects, and remaining gallery into a single-column visual sequence. Image zoom is disabled on mobile and for visitors who prefer reduced motion. Project data remains centralized so locations, descriptions, additional photographs, and case-study routes can be added later without restructuring the page.
 
 ## Navigation and Routing
 
-The primary “Projects” navigation item opens the Projects page instead of scrolling to a homepage section. The homepage hero “View Projects” action also opens that page. The Projects page uses the same header, mobile navigation, and contact/footer experience as the homepage, with clear navigation back to the main page.
+The primary “Projects” navigation item opens the Projects page instead of scrolling to a homepage section. The homepage hero “View Projects” action also opens that page. The Projects page uses the same header, mobile navigation, and contact/footer experience as the homepage, with clear navigation back to the main page. The contact/footer is implemented as one shared component so both routes render identical markup and styling.
 
 Direct visits and browser refreshes on the Projects route must render correctly in the deployed single-page application.
+
+## Footer Wave Treatment
+
+The footer pool photograph already contains a large blue wave. Remove the separate CSS-generated wave layer and do not draw a second curve over the image. Position the footer content within the photograph’s existing blue region and retain a restrained overlay only where needed for text contrast. This treatment applies identically on the homepage and Projects page.
 
 ## Accessibility and Performance
 
@@ -57,7 +65,8 @@ Direct visits and browser refreshes on the Projects route must render correctly 
 
 - Confirm homepage and Projects routes work through navigation, direct load, refresh, and browser back/forward.
 - Verify automatic transitions, pause behavior, progress indicators, and reduced-motion behavior.
-- Verify layouts at desktop, tablet, and mobile widths.
+- Verify the full-bleed hero, alternating featured projects, asymmetric gallery, and shared footer at desktop, tablet, and mobile widths.
+- Confirm only one wave is visible in the footer pool transition at every tested width.
 - Run the production build and inspect both pages visually.
 - Confirm the three enhanced showcase assets load correctly and the full gallery retains all 13 projects.
 
