@@ -24,4 +24,16 @@ describe('project data', () => {
       expect(project.alt.length).toBeGreaterThan(12);
     });
   });
+
+  it('provides enhanced 16:9 metadata for every featured project', () => {
+    const featuredProjects = featuredProjectSlugs.map((slug) =>
+      projects.find((project) => project.slug === slug),
+    );
+
+    featuredProjects.forEach((project) => {
+      expect(project.featuredImage).toBeTruthy();
+      expect(project.featuredWidth).toBeGreaterThanOrEqual(1536);
+      expect(project.featuredWidth / project.featuredHeight).toBeCloseTo(16 / 9, 2);
+    });
+  });
 });

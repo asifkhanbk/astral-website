@@ -11,6 +11,9 @@ import seefTerrasse from '../assets/project-seef-terrasse.webp';
 import oneOnlyResort from '../assets/project-one-only-resort.webp';
 import duratAlBahrain from '../assets/project-durat-al-bahrain-mona-almoayyed.jpg';
 import beaconPrivateSchool from '../assets/project-beacon-private-school.jpg';
+import marassiShoreFeatured from '../assets/project-marassi-shore-featured-enhanced.webp';
+import oneOnlyFeatured from '../assets/project-one-only-featured-enhanced-v2.webp';
+import seefTerrasseFeatured from '../assets/project-seef-terrasse-featured-enhanced.webp';
 
 export const featuredProjectSlugs = [
   'one-only-resort',
@@ -32,6 +35,9 @@ export const projects = [
     type: 'Swimming pool / plant room',
     image: marassiShore,
     alt: 'Illuminated swimming pool and plant room works at Marassi Shore',
+    featuredImage: marassiShoreFeatured,
+    featuredWidth: 1672,
+    featuredHeight: 941,
   },
   {
     slug: 'proto-amwaj',
@@ -46,6 +52,9 @@ export const projects = [
     type: 'Infinity pool',
     image: seefTerrasse,
     alt: 'Infinity swimming pool overlooking the skyline at Seef Terrasse',
+    featuredImage: seefTerrasseFeatured,
+    featuredWidth: 1672,
+    featuredHeight: 941,
   },
   {
     slug: 'one-only-resort',
@@ -53,6 +62,9 @@ export const projects = [
     type: 'Swimming pool works',
     image: oneOnlyResort,
     alt: 'Tiled swimming pool works during construction at One & Only Resort',
+    featuredImage: oneOnlyFeatured,
+    featuredWidth: 1672,
+    featuredHeight: 941,
   },
   {
     slug: 'durat-al-bahrain',
