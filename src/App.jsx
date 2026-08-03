@@ -21,19 +21,6 @@ import heroPool from './assets/hero-premium-pool.webp';
 import equipmentRoom from './assets/equipment-room.webp';
 import siteService from './assets/site-service.webp';
 import footerPool from './assets/footer-premium-pool.webp';
-import marassiPark from './assets/project-marassi-park.webp';
-import marassiShore from './assets/project-marassi-shore-night-pool.jpg';
-import danaMall from './assets/project-dana-mall.webp';
-import iraqEmbassy from './assets/project-iraq-embassy.webp';
-import kingdomMall from './assets/project-kingdom-mall-water-feature.jpg';
-import bahrainKuwait from './assets/project-bahrain-kuwait-embassy-profile.webp';
-import riffaViews from './assets/project-riffa-views-pool-work.jpg';
-import youthSports from './assets/project-youth-sports-muharraq.jpg';
-import protoAmwaj from './assets/project-proto-amwaj-page4-last.jpg';
-import seefTerrasse from './assets/project-seef-terrasse.webp';
-import oneOnlyResort from './assets/project-one-only-resort.webp';
-import duratAlBahrain from './assets/project-durat-al-bahrain-mona-almoayyed.jpg';
-import beaconPrivateSchool from './assets/project-beacon-private-school.jpg';
 import retailPump from './assets/retail-pump.webp';
 import retailFilter from './assets/retail-filter.webp';
 import retailChiller from './assets/retail-chiller.png';
@@ -43,6 +30,7 @@ import retailSsLadder from './assets/retail-ss-ladder.png';
 import retailDosingSystem from './assets/retail-dosing-system.png';
 import retailPoolAccessories from './assets/retail-pool-accessories.webp';
 import retailFloatingHose from './assets/retail-floating-hose.png';
+import { projects } from './data/projects';
 
 const navItems = [
   { label: 'About', id: 'about' },
@@ -230,22 +218,6 @@ const organizationBranches = [
     text: 'Administrative support for procurement, documentation, and logistics.',
     items: ['Logistics', 'Purchase', 'Project Support', 'Document Controller'],
   },
-];
-
-const projects = [
-  ['Marassi Park', 'Heat cool units', marassiPark],
-  ['Marassi Shore', 'Swimming pool / plant room', marassiShore],
-  ['Proto Amwaj', 'Swimming pool project', protoAmwaj],
-  ['Seef Terrasse', 'Infinity pool', seefTerrasse],
-  ['One & Only Resort', 'Swimming pool works', oneOnlyResort],
-  ['Durat Al Bahrain', 'Residential villa pool', duratAlBahrain],
-  ['Iraq Embassy Residence', 'Swimming pool', iraqEmbassy],
-  ['Dana Mall at Manama', 'Water supply, drainage and CDP', danaMall],
-  ['Kingdom Mall', 'Water feature works', kingdomMall],
-  ['Bahrain Kuwait Embassy', 'Swimming pool', bahrainKuwait],
-  ['Park 3, Riffa Views', 'Swimming pool works', riffaViews],
-  ['Youth & Sports Muharraq', 'Fountain / water feature', youthSports],
-  ['Beacon Private School', 'External lighting and MEP works', beaconPrivateSchool],
 ];
 
 const clientProof = [
@@ -805,9 +777,9 @@ export default function App() {
                 text="A selection of completed pool, fountain, plumbing, and cooling works across residential, commercial, and public-facing projects."
               />
               <div className="project-grid">
-                {projects.map(([name, type, image]) => (
+                {projects.map(({ name, type, image, alt }) => (
                   <article className="project-card reveal" key={name}>
-                    <LazyImage src={image} alt={`${name} ${type}`} loading="lazy" decoding="async" />
+                    <LazyImage src={image} alt={alt} loading="lazy" decoding="async" />
                     <div>
                       <p>{type}</p>
                       <h3>{name}</h3>
