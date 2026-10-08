@@ -1,10 +1,11 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { BrandLockup } from './BrandLockup';
 import footerPool from '../assets/footer-premium-pool.webp';
+import './SiteFooter.css';
 
 export function SiteFooter() {
   return (
-    <>
+    <div className="cinema-footer">
       <section id="closing-note" className="closing-note" aria-label="Closing statement">
         <div className="closing-note-inner reveal">
           <span>Our Promise</span>
@@ -39,6 +40,6 @@ export function SiteFooter() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
