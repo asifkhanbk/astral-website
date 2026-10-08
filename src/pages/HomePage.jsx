@@ -5,7 +5,6 @@ import { projects } from '../data/projects';
 import { capabilities, clientGroups } from '../data/company';
 import equipmentRoom from '../assets/equipment-room.webp';
 import siteService from '../assets/site-service.webp';
-import './HomePage.css';
 
 const selected = ['marassi-shore', 'seef-terrasse', 'one-only-resort'].map(slug => projects.find(project => project.slug === slug));
 

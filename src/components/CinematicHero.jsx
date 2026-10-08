@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
 import poster from '../assets/hero-premium-pool.webp';
-import './CinematicHero.css';
 
 export function CinematicHero() {
   const section = useRef(null);

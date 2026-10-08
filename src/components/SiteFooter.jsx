@@ -1,7 +1,6 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { BrandLockup } from './BrandLockup';
 import footerPool from '../assets/footer-premium-pool.webp';
-import './SiteFooter.css';
 
 export function SiteFooter() {
   return (

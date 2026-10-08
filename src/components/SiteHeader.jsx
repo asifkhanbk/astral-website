@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BrandLockup } from './BrandLockup';
-import './SiteHeader.css';
 
 const items = [
   { label: 'Work', path: '/projects', page: 'projects' },
@@ -16,6 +15,7 @@ export function SiteHeader({ currentPage }) {
   const [scrolled, setScrolled] = useState(false);
   const toggle = useRef(null);
   const panel = useRef(null);
+  const pendingAnchor = useRef(null);
   const close = () => { setOpen(false); toggle.current?.focus(); };
 
   useEffect(() => {
@@ -48,9 +48,24 @@ export function SiteHeader({ currentPage }) {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (open || !pendingAnchor.current) return;
+    const anchor = pendingAnchor.current;
+    pendingAnchor.current = null;
+    window.history.pushState({}, '', `#${anchor}`);
+    document.getElementById(anchor)?.scrollIntoView?.();
+  }, [open]);
+
   const links = () => items.map((item) => (
     <a key={item.label} href={item.path || `${currentPage === 'home' ? '' : '/'}#${item.anchor}`}
-      aria-current={item.page === currentPage ? 'page' : undefined} onClick={() => { if (open) close(); }}>
+      aria-current={item.page === currentPage ? 'page' : undefined} onClick={(event) => {
+        if (!open) return;
+        if (item.anchor && currentPage === 'home') {
+          event.preventDefault();
+          pendingAnchor.current = item.anchor;
+        }
+        close();
+      }}>
       {item.label}
     </a>
   ));
@@ -58,7 +73,7 @@ export function SiteHeader({ currentPage }) {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className={`cinema-header${scrolled || open ? ' is-solid' : ''}`}>
+      <header className={`cinema-header${scrolled || open || currentPage !== 'home' ? ' is-solid' : ''}`}>
         <a className="cinema-brand" href="/" aria-label="Astral home"><BrandLockup compact /></a>
         <nav className="cinema-desktop-nav" aria-label="Main navigation">{links()}</nav>
         <button className="cinema-menu-toggle" ref={toggle} aria-label={open ? 'Close menu' : 'Open menu'}
@@ -66,7 +81,7 @@ export function SiteHeader({ currentPage }) {
           <span>{open ? 'Close' : 'Menu'}</span>{open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </header>
-      {open && <div className="cinema-mobile-menu" ref={panel} id="cinema-mobile-nav">
+      {open && <div className="cinema-mobile-menu" ref={panel} id="cinema-mobile-nav" role="dialog" aria-modal="true" aria-label="Site menu">
         <span className="cinema-eyebrow">Explore Astral</span>
         <nav aria-label="Mobile navigation">{links()}</nav>
         <p>Kingdom of Bahrain</p>

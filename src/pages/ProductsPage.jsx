@@ -1,7 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { products, retailEssentials } from '../data/products';
 import { SiteFooter } from '../components/SiteFooter';
-import './ProductsPage.css';
 
 export function ProductsPage() {
   return <>

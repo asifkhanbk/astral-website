@@ -24,12 +24,23 @@ describe('SiteHeader', () => {
     expect(toggle).toHaveFocus();
     expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).not.toBeInTheDocument();
   });
-  it('uses local anchors on home and closes on selection', () => {
+  it.each(['products', 'projects'])('keeps the %s header readable over the page background', (page) => {
+    const { container } = render(<SiteHeader currentPage={page} />);
+    expect(container.querySelector('header')).toHaveClass('is-solid');
+  });
+  it('scrolls home anchors after closing the mobile menu and unlocking the body', () => {
+    window.history.replaceState({}, '', '/');
+    const target = document.createElement('section'); target.id = 'contact';
+    let overflowAtScroll;
+    target.scrollIntoView = () => { overflowAtScroll = document.body.style.overflow; };
+    document.body.appendChild(target);
     render(<SiteHeader currentPage="home" />);
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
     const contact = within(screen.getByRole('navigation', { name: 'Mobile navigation' })).getByRole('link', { name: 'Contact' });
     expect(contact).toHaveAttribute('href', '#contact');
     fireEvent.click(contact);
     expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false');
+    expect(overflowAtScroll).toBe('');
+    target.remove(); window.history.replaceState({}, '', '/');
   });
 });

@@ -19,3 +19,8 @@
 @media(max-width:900px){.cinema-desktop-nav{display:none}.cinema-menu-toggle{display:flex}.cinema-header{padding:16px 22px}.cinema-header .brand-lockup img{width:45px;height:48px}.cinema-header .brand-arabic{font-size:10px;max-width:205px}.cinema-header .brand-lockup strong{font-size:22px}.cinema-header .brand-lockup small{font-size:8px}}
 @media(max-width:420px){.cinema-header{padding-inline:16px;gap:10px}.cinema-header .brand-lockup{gap:7px}.cinema-header .brand-lockup img{width:35px}.cinema-header .brand-arabic{font-size:9px;max-width:174px}.cinema-menu-toggle{padding:8px}.cinema-menu-toggle span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.cinema-header,.cinema-desktop-nav a::after{transition:none}}
+/* Keep the bilingual identity horizontal at every legacy portfolio breakpoint. */
+.cinema-header .brand-lockup.compact{flex-direction:row;align-items:center;text-align:left}
+.cinema-header .brand-lockup.compact>div{display:grid;justify-items:start;text-align:left;gap:0}
+.cinema-header .brand-lockup.compact .brand-arabic{font-weight:800;letter-spacing:normal}
+.cinema-menu-toggle{min-height:44px;min-width:44px}
