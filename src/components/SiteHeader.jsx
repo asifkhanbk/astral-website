@@ -16,7 +16,7 @@ export function SiteHeader({ currentPage }) {
   const toggle = useRef(null);
   const panel = useRef(null);
   const pendingAnchor = useRef(null);
-  const close = () => { setOpen(false); toggle.current?.focus(); };
+  const close = (restoreFocus = true) => { setOpen(false); if (restoreFocus) toggle.current?.focus(); };
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 40);
@@ -53,7 +53,12 @@ export function SiteHeader({ currentPage }) {
     const anchor = pendingAnchor.current;
     pendingAnchor.current = null;
     window.history.pushState({}, '', `#${anchor}`);
-    document.getElementById(anchor)?.scrollIntoView?.();
+    const target = document.getElementById(anchor);
+    if (target) {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView?.();
+    }
   }, [open]);
 
   const links = () => items.map((item) => (
@@ -64,7 +69,7 @@ export function SiteHeader({ currentPage }) {
           event.preventDefault();
           pendingAnchor.current = item.anchor;
         }
-        close();
+        close(!pendingAnchor.current);
       }}>
       {item.label}
     </a>

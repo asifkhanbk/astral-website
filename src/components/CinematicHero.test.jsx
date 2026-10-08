@@ -83,6 +83,19 @@ describe('CinematicHero', () => {
     fireEvent(document, new Event('visibilitychange'));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Pause background video' })).toBeInTheDocument());
   });
+  it('starts and stops playback on scroll without IntersectionObserver', () => {
+    delete window.IntersectionObserver;
+    let top = 1000;
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => ({ top, bottom: top + 800, left: 0, right: 1000, width: 1000, height: 800 }));
+    render(<CinematicHero />);
+    expect(screen.getByRole('button', { name: 'Play background video' })).toBeInTheDocument();
+    top = 0; fireEvent.scroll(window);
+    expect(screen.getByRole('button', { name: 'Pause background video' })).toBeInTheDocument();
+    top = -1000; fireEvent.scroll(window);
+    expect(screen.getByRole('button', { name: 'Play background video' })).toBeInTheDocument();
+    top = 0; fireEvent.resize(window);
+    expect(screen.getByRole('button', { name: 'Pause background video' })).toBeInTheDocument();
+  });
   it('selects the lighter video when the viewport changes', () => {
     const { container } = render(<CinematicHero />);
     act(() => queries.get('(max-width: 767px)').change(true));

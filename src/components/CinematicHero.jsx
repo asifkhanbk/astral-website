@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
 import poster from '../assets/hero-premium-pool.webp';
+import mobilePoster from '../assets/hero-video-mobile-poster.webp';
 
 export function CinematicHero() {
   const section = useRef(null);
@@ -60,20 +61,31 @@ export function CinematicHero() {
     media.addEventListener('pause', onPause);
     syncPlayback.current = sync;
     let observer;
-    if ('IntersectionObserver' in window) {
+    let updateViewport;
+    if (typeof window.IntersectionObserver === 'function') {
       observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }, { threshold: 0.05 });
       observer.observe(section.current);
     } else {
-      // Native viewport check still prevents offscreen playback on older browsers.
-      const rect = section.current.getBoundingClientRect();
-      inView = rect.bottom > 0 && rect.top < window.innerHeight;
-      sync();
+      updateViewport = () => {
+        const rect = section.current.getBoundingClientRect();
+        const nextInView = rect.bottom > 0 && rect.top < window.innerHeight;
+        if (nextInView === inView) return;
+        inView = nextInView;
+        sync();
+      };
+      updateViewport();
+      window.addEventListener('scroll', updateViewport, { passive: true });
+      window.addEventListener('resize', updateViewport);
     }
     document.addEventListener('visibilitychange', sync);
     return () => {
       disposed = true;
       attempt++;
       observer?.disconnect();
+      if (updateViewport) {
+        window.removeEventListener('scroll', updateViewport);
+        window.removeEventListener('resize', updateViewport);
+      }
       document.removeEventListener('visibilitychange', sync);
       media.removeEventListener('playing', onPlaying);
       media.removeEventListener('pause', onPause);
@@ -91,10 +103,10 @@ export function CinematicHero() {
 
   return (
     <section id="home" className="cinematic-hero" ref={section} aria-label="Astral Pools and Plumbing">
-      <img className="cinematic-hero-poster" src={poster} alt="Swimming pool with waterfall beside a modern villa"
-        width="1672" height="941" fetchPriority="high" loading="eager" decoding="async" />
+      <picture><source media="(max-width: 767px)" srcSet={mobilePoster} /><img className="cinematic-hero-poster" src={poster} alt="Swimming pool with waterfall beside a modern villa"
+        width="1672" height="941" fetchPriority="high" loading="eager" decoding="async" /></picture>
       {enabled && <video key={source} className={`cinematic-hero-video${hasPlayed ? ' has-played' : ''}`}
-        ref={video} src={source} poster={poster} muted loop playsInline preload="metadata" aria-hidden="true"
+        ref={video} src={source} poster={preferences.mobile ? mobilePoster : poster} muted loop playsInline preload="metadata" aria-hidden="true"
         onError={() => setFailed(true)} />}
       <div className="cinematic-hero-shade" aria-hidden="true" />
       <div className="cinematic-hero-copy">

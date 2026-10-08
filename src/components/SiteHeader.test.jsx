@@ -41,6 +41,7 @@ describe('SiteHeader', () => {
     fireEvent.click(contact);
     expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false');
     expect(overflowAtScroll).toBe('');
+    expect(target).toHaveFocus();
     target.remove(); window.history.replaceState({}, '', '/');
   });
 });

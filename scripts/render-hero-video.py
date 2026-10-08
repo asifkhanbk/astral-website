@@ -55,6 +55,10 @@ def render(encoder, mobile=False):
     size = destination.stat().st_size
     if size > limit:
         raise RuntimeError(f'{name} exceeds budget: {size} bytes')
+    if mobile:
+        subprocess.run([encoder, '-y', '-i', str(destination), '-frames:v', '1', '-c:v', 'libwebp',
+                        '-quality', '85', str(ROOT / 'src/assets/hero-video-mobile-poster.webp')],
+                       capture_output=True, check=True)
     print(f'{name}: {width}x{height}, {SECONDS}s, {FPS}fps, {size:,} bytes', flush=True)
 
 
