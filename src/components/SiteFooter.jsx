@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
-import logo from '../assets/astral-logo-transparent.png';
+import { BrandLockup } from './BrandLockup';
 import footerPool from '../assets/footer-premium-pool.webp';
 
 export function SiteFooter() {
@@ -8,7 +8,7 @@ export function SiteFooter() {
       <section id="closing-note" className="closing-note" aria-label="Closing statement">
         <div className="closing-note-inner reveal">
           <span>Our Promise</span>
-          <p>We look forward to creating exceptional pool experiences for you.</p>
+          <p>Let’s shape your next exceptional space.</p>
         </div>
       </section>
 
@@ -24,14 +24,7 @@ export function SiteFooter() {
         />
         <div className="contact-panel reveal">
           <div className="footer-brand">
-            <div className="brand-lockup">
-              <img src={logo} alt="" aria-hidden="true" decoding="async" />
-              <div>
-                <span className="brand-arabic">أسترال لبرك السباحة والسباكة ذ.م.م</span>
-                <strong>ASTRAL</strong>
-                <small>Pools and Plumbing W.L.L.</small>
-              </div>
-            </div>
+            <BrandLockup />
           </div>
           <div className="contact-details" id="contact-heading">
             <div className="contact-heading">
