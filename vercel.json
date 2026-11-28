@@ -1,6 +1,8 @@
 {
-  "rewrites": [
-    { "source": "/projects", "destination": "/index.html" },
-    { "source": "/products", "destination": "/index.html" }
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/company-structure", "destination": "/about#company-structure", "permanent": true },
+    { "source": "/projects/:slug", "destination": "/projects", "permanent": true },
+    { "source": "/services/:slug", "destination": "/services", "permanent": true }
   ]
 }

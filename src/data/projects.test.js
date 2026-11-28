@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { featuredProjectSlugs, projects } from './projects';
 
 describe('project data', () => {
-  it('contains the complete 13-project portfolio', () => {
-    expect(projects).toHaveLength(13);
-    expect(new Set(projects.map(({ slug }) => slug)).size).toBe(13);
+  it('contains the complete 15-project portfolio', () => {
+    expect(projects).toHaveLength(15);
+    expect(new Set(projects.map(({ slug }) => slug)).size).toBe(15);
   });
 
   it('defines the approved homepage sequence', () => {
@@ -14,6 +14,17 @@ describe('project data', () => {
       'seef-terrasse',
     ]);
     expect(featuredProjectSlugs.every((slug) => projects.some((project) => project.slug === slug))).toBe(true);
+  });
+
+  it('uses photo-preserving enhanced versions for small originals', () => {
+    for (const slug of ['seef-terrasse', 'park-3-riffa-views', 'marassi-shore']) {
+      expect(projects.find(project => project.slug === slug).image).toContain('/enhanced/');
+    }
+  });
+
+  it('records original image widths to avoid enlarging low-resolution photos', () => {
+    expect(projects.find(project => project.slug === 'seef-terrasse').originalWidth).toBe(360);
+    expect(projects.every(project => project.originalWidth > 0)).toBe(true);
   });
 
   it('provides meaningful text and image metadata for every project', () => {
