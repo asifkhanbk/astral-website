@@ -25,6 +25,8 @@ describe('revamp routes', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: 'Marassi Shore' })).toBeInTheDocument();
     expect(document.querySelector('a[href^="/projects/"]')).toBeNull();
+    expect(screen.getByAltText(/Project sign for the Al Lawzi/).closest('a')).toBeNull();
+    expect(screen.queryByText(/Select a photograph to view it larger/i)).not.toBeInTheDocument();
   });
 
   it('keeps every service on the Services page without separate service links', () => {
