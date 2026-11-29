@@ -114,3 +114,7 @@ The supplied `Bahrain Waterfront Promenade in Bloom.png` (1671×941) remains unc
 ## Preview readiness and remaining fallbacks
 
 The Home About preview intentionally retains `arabian-courtyard.webp`; replacement was skipped by the user. The Home hero uses the supplied landscape source at all widths; a separate portrait art-directed variant remains optional and was not supplied. Contact uses the supplied waterfront promenade after the user confirmed it was acceptable in place of the requested handshake image. No other generic fallback remains in active interior page banners or the four Services sections. All supplied images are integrated for visual review; this does not imply final production approval. Engineering imagery still requires technical plausibility review.
+
+## Phase 6 decisions
+
+The generated handshake photograph was rejected. The supplied waterfront promenade remains the Contact banner. The Home About preview replacement was skipped; `arabian-courtyard.webp` remains in use there. The engineering illustration remains provisional pending qualified technical plausibility review. Authentic project and product photographs remain unchanged.

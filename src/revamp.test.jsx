@@ -40,6 +40,7 @@ describe('revamp routes', () => {
     render(<App initialPath="/about" />);
     expect(screen.getByRole('heading', { name: 'Company structure' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Executive Management' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Executive Management' })).toHaveAccessibleDescription(/Accounts, Projects and Office Administration report to Executive Management/);
   });
 
   it.each([
