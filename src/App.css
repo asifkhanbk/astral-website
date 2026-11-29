@@ -441,3 +441,26 @@ main::before,main::after{display:none}
 }
 @media(max-width:480px){.service-engineering .service-expertise{grid-template-columns:1fr;gap:18px}}
 @media(max-width:360px){.service-engineering .service-capabilities,.service-engineering .service-expertise{grid-template-columns:1fr;gap:14px}}
+
+/* Motion remains an enhancement: content is visible before JavaScript runs. */
+:root{--motion-fast:200ms;--motion-standard:350ms;--motion-content:600ms;--motion-image:850ms;--motion-stagger:90ms;--motion-ease:cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:no-preference){
+  .hero>img{animation:none}
+  .hero-content>.eyebrow,.hero-content>h1,.hero-content>p:not(.eyebrow),.hero-content>.actions,.page-intro>h1,.page-intro>p{animation:motion-arrive var(--motion-content) var(--motion-ease) backwards}
+  .hero-content>h1,.page-intro>h1{animation-delay:var(--motion-stagger)}
+  .hero-content>p:not(.eyebrow),.page-intro>p:not(.eyebrow){animation-delay:calc(var(--motion-stagger) * 2)}
+  .hero-content>.actions{animation-delay:calc(var(--motion-stagger) * 3)}
+  .motion-revealed{animation:motion-arrive var(--motion-content) var(--motion-ease)}
+  .home-about-image.motion-revealed,.feature-image.motion-revealed,.about-story-image.motion-revealed,.service-editorial-image.motion-revealed,.service-wellness-photo.motion-revealed,.service-support-image.motion-revealed{animation-duration:var(--motion-image)}
+  @keyframes motion-arrive{from{opacity:.82;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .button{transition:background-color var(--motion-fast) var(--motion-ease),color var(--motion-fast) var(--motion-ease)}
+  .link-arrow{display:inline-block;transition:transform var(--motion-fast) var(--motion-ease)}
+  @media(hover:hover){
+    .text-link:hover .link-arrow{transform:translate(4px,-4px)}
+    .text-link,.footer a:not(.button),.contact-directory a{text-decoration-thickness:1px;text-underline-offset:5px;transition:text-decoration-color var(--motion-standard) var(--motion-ease)}
+    .text-link:hover,.footer a:not(.button):hover,.contact-directory a:hover{text-decoration-color:var(--yellow)}
+  }
+  @media(max-width:1000px){.site-header nav.open{animation:motion-menu var(--motion-standard) var(--motion-ease)}@keyframes motion-menu{from{opacity:.85;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}}
+}
+/* Project photography is evidence, not a clickable gallery. */
+.project:hover img,#projects .project:not(.project-banner):hover .project-image img{transform:none}
