@@ -434,9 +434,10 @@ main::before,main::after{display:none}
 .product-grid img{width:92%;height:92%;object-fit:contain}
 @media(max-width:700px){
   .project-grid .project-banner,#projects .project-grid .project-banner{grid-template-columns:1fr;gap:16px}
-  .project-grid .project-banner .project-image,#projects .project-banner .project-image{width:min(100%,210px);max-width:none;justify-self:start}
+  .project-grid .project-banner .project-image,#projects .project-banner .project-image{width:min(100%,260px);max-width:none;justify-self:start}
   .project-banner .project-caption p{font-size:.95rem}
   .service-engineering .service-capabilities,.service-engineering .service-expertise{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
   .service-engineering .service-expertise{margin-top:24px;padding-top:22px}
 }
+@media(max-width:480px){.service-engineering .service-expertise{grid-template-columns:1fr;gap:18px}}
 @media(max-width:360px){.service-engineering .service-capabilities,.service-engineering .service-expertise{grid-template-columns:1fr;gap:14px}}
