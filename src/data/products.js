@@ -1,12 +1,12 @@
 import retailPump from '../assets/retail-pump.webp';
 import retailFilter from '../assets/retail-filter.webp';
-import retailChiller from '../assets/retail-chiller.png';
-import retailPoolHeater from '../assets/retail-pool-heater.png';
+import retailChiller from '../assets/retail-chiller.webp';
+import retailPoolHeater from '../assets/retail-pool-heater.webp';
 import retailUnderwaterLight from '../assets/retail-underwater-light.webp';
-import retailSsLadder from '../assets/retail-ss-ladder.png';
-import retailDosingSystem from '../assets/retail-dosing-system.png';
+import retailSsLadder from '../assets/retail-ss-ladder.webp';
+import retailDosingSystem from '../assets/retail-dosing-system.webp';
 import retailPoolAccessories from '../assets/retail-pool-accessories.webp';
-import retailFloatingHose from '../assets/retail-floating-hose.png';
+import retailFloatingHose from '../assets/retail-floating-hose.webp';
 
 export const products = [
   {

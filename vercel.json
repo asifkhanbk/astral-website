@@ -1,8 +1,43 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/company-structure", "destination": "/about#company-structure", "permanent": true },
-    { "source": "/projects/:slug", "destination": "/projects", "permanent": true },
-    { "source": "/services/:slug", "destination": "/services", "permanent": true }
+    {
+      "source": "/company-structure",
+      "destination": "/about#company-structure",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/services/:slug",
+      "destination": "/services",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
   ]
 }

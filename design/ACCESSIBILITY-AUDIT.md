@@ -1,0 +1,5 @@
+# Phase 8 accessibility audit
+
+Phase 6 browser-based axe scans reported no violations with contrast enabled, but axe could not resolve text contrast on several photographic and layered backgrounds. Actual 200% browser zoom, human contrast review and VoiceOver interpretation remain open; accessibility-tree inspection is not a substitute for a screen reader. Repeat axe and keyboard tests against the final build before release. Reduced-motion rules remain in place. No WCAG 2.2 AA conformance claim is made.
+
+Final production build: axe-core scanned all six routes at 320px with contrast enabled and reported zero violations; its contrast rule requires manual review for 64 Home, 41 About, 25 Services, 31 Projects, 25 Products and 29 Contact nodes. All six documents had 320px scroll width at 320px viewport. With reduced motion emulated, the preference matched and scrolling computed to `auto`. These are automated checks, not evidence of screen-reader or WCAG conformance. Keyboard behaviour was checked in Phase 7; it has not been rechecked after these asset and metadata changes.
