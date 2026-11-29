@@ -9,3 +9,11 @@ Before production: confirm that preview pages emit noindex, that production page
 - Verify business name, address, telephone and website in Google Business Profile against company records; do not add unverified hours, photos or claims.
 - Verify the canonical `www` property and submit the sitemap in Google Search Console after launch; inspect indexing and coverage.
 - Confirm administrative ownership and permissions before making external listing changes.
+
+## Security-remediation regression
+
+The duplicate `public/sitemap.xml` was removed; `scripts/prerender.js` generates the six sitemap entries from the same route list used for rendering. The business's service names now appear as `Offer` objects whose `itemOffered` is a Schema.org `Service`, rather than a `serviceType` property directly on LocalBusiness. All six built documents parse and have nine service offers and matching production canonicals. Independent Schema.org validation, live logo/social URL verification, deployed metadata, redirects and HTTP status checks remain outstanding.
+
+On 29 November 2026, HTTP HEAD to the current production `www` host returned 200 for `/favicon.png` (`image/png`, 15,660 bytes) and `/og-image.webp` (`image/webp`, 240,440 bytes). This does not verify the protected preview deployment.
+
+The local static production server returned HTTP 200 for `/`, `/about/`, `/services/`, `/projects/`, `/products/` and `/contact/`, and 404 for an unknown path. These results do not verify Vercel `cleanUrls`, redirects or preview response headers.
