@@ -62,3 +62,13 @@ Local headless Chrome, Lighthouse 13.6.0, simulated mobile and desktop presets, 
 | products | mobile | 96 | 2.19 s | 0.001 | 2.19 s | 0 ms | 2.33 s |
 | contact | desktop | 99 | 0.84 s | 0.001 | 0.28 s | 0 ms | 0.28 s |
 | contact | mobile | 96 | 2.22 s | 0.001 | 2.22 s | 0 ms | 2.28 s |
+
+## Phase 9 follow-up
+
+Two additional local mobile Home runs on 30 November returned Lighthouse performance 82, LCP 5.0 s, CLS 0.001 and TBT 0 ms. One overlapped browser scans; a subsequent run after the scans ended produced the same reported numbers. The plain static server produced a local Analytics 404, and earlier Phase 8 samples used a different CSP-enabled local server. These results are not a controlled like-for-like comparison and do not establish field performance. Repeat under matching quiet conditions, inspect traces and deployed behavior before deciding whether a regression exists. The current build reports 70.45 kB gzip JavaScript and 10.36 kB gzip CSS.
+
+## Phase 9 targeted LCP reproduction
+
+Three sequential cold-cache runs used the same committed production build, original `astral-csp-server.py` on port 4180, Lighthouse 13.6.0, headless Chrome 158, 412×823 at 1.75 DPR, mobile DevTools throttling and default storage reset as the Phase 8 reports. LCP values were 2.555, 2.539 and 2.534 seconds: median **2.539 seconds**, matching the Phase 8 2.54-second median. The previous Phase 9 5.0-second runs used Lighthouse's **simulate** throttling method and a plain server on port 4199; the results are not comparable. Throttling method is a confirmed configuration difference, not proof of how much each difference contributed.
+
+In the median run, LCP was the homepage hero `section#home > img` using `home-courtyard-768-*.webp` (90,246 resource bytes / 90,890 transferred bytes); request priority was High. It is in the initial HTML, uses `fetchpriority=high`, is not lazy-loaded and uses `sizes=100vw` with responsive `srcset`. Breakdown: TTFB 563 ms, resource load delay 53 ms, resource load duration 1,906 ms, element render delay 17 ms. These are lab results, not field Core Web Vitals. No application optimisation was justified by this like-for-like result.

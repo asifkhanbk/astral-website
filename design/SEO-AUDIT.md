@@ -17,3 +17,7 @@ The duplicate `public/sitemap.xml` was removed; `scripts/prerender.js` generates
 On 29 November 2026, HTTP HEAD to the current production `www` host returned 200 for `/favicon.png` (`image/png`, 15,660 bytes) and `/og-image.webp` (`image/webp`, 240,440 bytes). This does not verify the protected preview deployment.
 
 The local static production server returned HTTP 200 for `/`, `/about/`, `/services/`, `/projects/`, `/products/` and `/contact/`, and 404 for an unknown path. These results do not verify Vercel `cleanUrls`, redirects or preview response headers.
+
+## Phase 9 follow-up
+
+All six locally built routes have production canonical and matching Open Graph URLs, descriptions, parseable JSON-LD and `index, follow`; the generated sitemap has six entries. This does not establish deployed preview noindex or production behavior. Those checks, redirects and an independent structured-data validation remain pending.

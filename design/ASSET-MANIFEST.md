@@ -118,3 +118,7 @@ The Home About preview intentionally retains `arabian-courtyard.webp`; replaceme
 ## Phase 6 decisions
 
 The generated handshake photograph was rejected. The supplied waterfront promenade remains the Contact banner. The Home About preview replacement was skipped; `arabian-courtyard.webp` remains in use there. The engineering illustration remains provisional pending qualified technical plausibility review. Authentic project and product photographs remain unchanged.
+
+## Phase 9 verification
+
+Source inspection on 30 November confirms `arabian-courtyard.webp` remains the Home About image and `contact-architecture.webp` remains the Contact banner; the rejected handshake image is not used in the active page. The engineering plant-room illustration remains provisional pending qualified technical review. Existing authentic project and product photography must remain intact.

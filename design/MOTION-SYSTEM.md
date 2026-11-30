@@ -7,3 +7,7 @@ The homepage hero text and interior introductions enter with a small vertical sh
 Content starts visible in prerendered HTML and without JavaScript. Observer construction failure leaves content visible; revealed targets are unobserved and the observer disconnects on cleanup. Motion is conditioned on `prefers-reduced-motion: no-preference`; the existing reduced-motion rules suppress transitions and smooth scrolling. No animation library, continuous loop, scroll hijacking or extra layout space is introduced. The menu close remains immediate to preserve its existing keyboard and visibility behaviour.
 
 The engineering illustration remains provisional pending qualified technical plausibility review. Manual contrast review over photography, actual 200% browser zoom and VoiceOver interpretation of the organisation chart remain outstanding from Phase 6.
+
+## Phase 9 verification
+
+Reduced-motion was emulated in the 42 local Chromium page/viewport checks; no horizontal overflow was detected. Previous computed-style checks confirmed automatic scrolling under reduced motion. Human inspection of motion and real-device behavior remains pending.

@@ -1,0 +1,11 @@
+# Deployment and rollback plan
+
+This is a preparation plan, not deployment authorisation. Candidate: `76b8e38f814bbf6d093e2192973d933306cb2f95`. Production deployment has not been identified in the available environment: an authorised project owner must record its Vercel deployment ID, commit, domain assignment and current working behavior before any change.
+
+1. Resolve all blockers in FINAL-QA-REPORT.md and obtain explicit owner approval. Propose a pull request from `revamp` to `main` for review; do not merge before approval. Verify the candidate SHA and successful protected preview on Vercel.
+2. Vercel installation is configured as `npm ci --include=dev`; run `npm run build` and confirm six prerendered routes. Verify deployment environment separation: preview generates noindex with `VERCEL_ENV=preview`; production must emit indexable pages with `https://www.astralpoolsbahrain.com/` canonical URLs. Verify actual output, not configuration alone.
+3. After separate approval and deployment, smoke-test all six direct URLs and refreshes, configured legacy redirects, unknown 404, internal assets, navigation, phone/email links, sitemap, robots, structured data, social metadata and security headers. Check browser console, report-only CSP and Vercel Analytics; do not enforce CSP until actual reports are understood.
+4. If material regressions arise, an authorised project owner should use Vercel's dashboard to promote the previously recorded healthy production deployment, then confirm domain routing and repeat the smoke tests. Do not change DNS or remove the previous deployment during preparation. If rollback cannot be performed, escalate to the Vercel project owner.
+5. Once stable, an authorised owner can verify the production Search Console property and submit its sitemap, verify Google Business Profile business details, and monitor Vercel Analytics and real-user Core Web Vitals. Do not make listing changes without approval.
+
+For read-only preview HTTP checks before authorisation, the owner can use `scripts/verify-preview.sh` and the private authentication configuration instructions in SECURITY-AUDIT.md. This does not replace manual browser/CSP/Analytics review and must not bypass deployment protection.

@@ -17,3 +17,7 @@ Axe-core on the final local production build reported no violations for all six 
 Full and production-only npm audits report zero vulnerabilities after compatible Vite, Vitest and transitive updates. Build tools are devDependencies, with `npm ci --include=dev` configured for Vercel and a successful clean local install. The source sitemap duplicate was removed, business services are represented as Service offers, and a locally tested CSP has been added in report-only mode. All six local static routes return 200 and an unknown path returns 404; Vercel-specific route, response header, preview indexing and Analytics behaviour remain unverified because access to the protected preview was blocked. No production DNS or domain settings changed.
 
 Three-run Lighthouse medians and an interaction trace are recorded in PERFORMANCE-BASELINE.md. The mobile Home LCP median was 2.54 seconds, slightly over the 2.5-second target. Local testing overlapped some samples; repeat on a quiet environment before making performance claims. Manual photographic contrast, actual 200% zoom and VoiceOver remain open; engineering illustration approval remains outstanding.
+
+## Phase 9 follow-up
+
+See FINAL-QA-REPORT.md for current test, security, browser, accessibility, performance and deployment evidence. Protected-preview runtime checks, manual accessibility, comparable performance verification and engineering review remain open. No production deployment occurred.
