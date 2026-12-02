@@ -1,0 +1,48 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/company-structure",
+      "destination": "/about#company-structure",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/services/:slug",
+      "destination": "/services",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'sha256-Z7Swd55samZZJmeBFSj7hVd6lOAN1umhTCVItKBfH+E='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        }
+      ]
+    }
+  ],
+  "installCommand": "npm ci --include=dev"
+}
