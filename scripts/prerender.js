@@ -3,12 +3,13 @@ import { render, routes } from '../dist-ssr/entry-server.js';
 
 const template = await readFile('dist/index.html', 'utf8');
 const domain = 'https://www.astralpoolsbahrain.com';
-const descriptions = { '/': 'Swimming pool construction, plumbing, HDPE and maintenance services in Bahrain from Astral Pools and Plumbing W.L.L.', '/about': 'Learn about Astral Pools and Plumbing W.L.L., our values, company structure and work across Bahrain.', '/services': 'Explore swimming pool construction, plumbing, HDPE, water features, wellness and maintenance services in Bahrain.', '/projects': 'Explore Astral Pools and Plumbing projects in Bahrain, including pool works and rainwater harvesting infrastructure.', '/products': 'Explore swimming pool equipment, finishes and accessories supplied by Astral Pools and Plumbing in Bahrain.', '/contact': 'Contact Astral Pools and Plumbing W.L.L. in Bahrain by phone or email to discuss your project.' };
+const titles = { '/': 'Pool Construction & Plumbing in Bahrain | Astral', '/about': 'About Astral Pools and Plumbing | Bahrain', '/services': 'Pool Construction & Plumbing Services in Bahrain | Astral', '/projects': 'Pool & Rainwater Projects in Bahrain | Astral', '/products': 'Pool Equipment & Products in Bahrain | Astral', '/contact': 'Contact Astral Pools and Plumbing | Bahrain' };
+const descriptions = { '/': 'Astral Pools and Plumbing W.L.L. provides swimming pool construction, plumbing, water features and maintenance services in Bahrain.', '/about': 'Meet Astral Pools and Plumbing W.L.L. Learn about our company, values, structure and work across Bahrain.', '/services': 'Explore pool construction, plumbing, engineering, water features, wellness and maintenance services from Astral in Bahrain.', '/projects': 'Explore Astral’s pool, plumbing and water-feature work, including the Al Lawzi and Wadi Al Sail rainwater projects in Bahrain.', '/products': 'Browse pool pumps, filters, heating, lighting, finishes and accessories supplied by Astral Pools and Plumbing in Bahrain.', '/contact': 'Contact Astral Pools and Plumbing in Bahrain by phone or email, or find our address in Al Ramli.' };
 const isPreview = process.env.VERCEL_ENV === 'preview';
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-for (const [path, label] of routes) {
+for (const [path] of routes) {
   const url = domain + (path === '/' ? '/' : path);
-  const title = path === '/' ? 'Astral Pools and Plumbing W.L.L. | Pool, Plumbing & Maintenance Contractor in Bahrain' : `${label} | Astral Pools and Plumbing W.L.L.`;
+  const title = titles[path];
   const description = descriptions[path];
   const html = template.replace('<div id="root"></div>', `<div id="root">${render(path)}</div>`)
     .replace('<meta name="robots" content="index, follow" />', `<meta name="robots" content="${isPreview ? 'noindex, nofollow' : 'index, follow'}" />`)

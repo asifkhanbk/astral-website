@@ -14,3 +14,5 @@ Candidate: `76b8e38f814bbf6d093e2192973d933306cb2f95`; status: **NO-GO pending c
 Do not enforce CSP or modify DNS, production environment variables or business listings as part of preparation.
 
 Targeted follow-up: the comparable Home LCP median was 2.539 seconds and matches the Phase 8 2.54-second median; repeat field/deployed checks remain pending. Local WebKit automation passed the scoped route, menu and responsive checks; actual Safari and Firefox remain unverified. Use `scripts/verify-preview.sh` as described in SECURITY-AUDIT.md from an authorised environment. Engineering illustration remains provisional.
+
+3 December 2026: all six local routes opened in desktop Safari at their introductions. Full Safari, Firefox, physical-device, manual accessibility and deployed-preview checks remain open. See FINAL-QA-REPORT.md.
